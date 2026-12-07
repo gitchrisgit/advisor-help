@@ -9,8 +9,8 @@
   <Version>1.0.0.0</Version>
   <ProviderName>Advisor Help</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
-  <DisplayName DefaultValue="Advisor Smart Alert" />
-  <Description DefaultValue="Checks for a student ID and override attachments before sending emails to Academic Advisors." />
+  <DisplayName DefaultValue="SPro" />
+  <Description DefaultValue="Your email coach to communicate more efficiently with your academic advisors." />
   <IconUrl DefaultValue="https://gitchrisgit.github.io/advisor-help/icon.png" />
   <HighResolutionIconUrl DefaultValue="https://gitchrisgit.github.io/advisor-help/icon.png" />
   <SupportUrl DefaultValue="https://github.com/gitchrisgit/advisor-help" />
