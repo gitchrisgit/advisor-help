@@ -64,6 +64,13 @@ function onMessageSendHandler(event) {
             const isOverrideRequest = /\b(override|prerequisite|prereq|put me in|force register|course full|restriction|permission to register)\b/i.test(fullText);
 
             if (isOverrideRequest) {
+                // --- NEW: General Override Video Nudge (triggers whenever "override" is written) ---
+                if (/\boverride\b/i.test(fullText)) {
+                    issues.push(
+                        "**Trying to request an override?** Please review our short form video on [SPro](https://carleton.ca) to learn about the process to save you time and effort."
+                    );
+                }
+
                 // --- Condition 2A: Missing Course Code (e.g., BUSI 1001 or BUSI1001) ---
                 const hasCourseCode = /\b[a-z]{4}\s?\d{4}\b/i.test(fullText);
                 if (!hasCourseCode) {
@@ -97,7 +104,7 @@ function onMessageSendHandler(event) {
             const isReassuranceCheck = /\b(just want to make sure|confirm|did i do this right|check my schedule|wrong electives|graduate on time|supposed to take|what should i take|elective|electives)\b/i.test(fullText);
             if (isReassuranceCheck) {
                 issues.push(
-                    "**Double-Check Your Audit First:** You can verify your courses, electives, and graduation progress instantly using your degree audit! Find more information in our short form videos on[SPro](https://carleton.ca)."
+                    "**Double-Check Your Audit First:** You can verify your courses, electives, and graduation progress instantly using your degree audit! Find more information in our short form videos on [SPro](https://carleton.ca)."
                 );
             }
 
@@ -106,7 +113,7 @@ function onMessageSendHandler(event) {
             const isBasicHowTo = /\b(how do i register|how to register|how do i drop|how do i add|time ticket|waitlist)\b/i.test(fullText);
             if (isBasicHowTo && !isOverrideRequest) {
                 issues.push(
-                    "Quick **explanatory videos ** including Step-by-step instructions for adding and dropping, waitlists are available on [SPro](https://carleton.ca)."
+                    "Quick **explanatory videos** including step-by-step instructions for adding, dropping, and waitlists are available on [SPro](https://carleton.ca)."
                 );
             }
 
