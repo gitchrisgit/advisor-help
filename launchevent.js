@@ -68,7 +68,7 @@ function onMessageSendHandler(event) {
                 const hasCourseCode = /\b[a-z]{4}\s?\d{4}\b/i.test(fullText);
                 if (!hasCourseCode) {
                     issues.push(
-                        "**Missing Course Code:** Override requests require the exact 4-letter + 4-digit course code (e.g., BUSI 1001). See [Override Guidelines](https://carleton.ca)."
+                        "**Missing Course Code:** Override requests require the exact 4-letter + 4-digit course code (e.g., BUSI 1001)."
                     );
                 }
 
@@ -84,7 +84,7 @@ function onMessageSendHandler(event) {
                 const mentionsProof = /\b(high school|transcript|transfer|took it|completed|equivalent|ap|ib)\b/i.test(fullText);
                 if (mentionsProof && !hasAttachments) {
                     issues.push(
-                        "**Missing Attachment:** You mentioned prior coursework or a prerequisite, but no file is attached. Please attach your transcript or proof before sending. See [Prerequisite Proof Requirements](https://carleton.ca)."
+                        "**Missing Attachment:** You mentioned prior coursework or a prerequisite, but no file is attached. Please attach your transcript or proof before sending."
                     );
                 }
             }
@@ -97,7 +97,7 @@ function onMessageSendHandler(event) {
             const isReassuranceCheck = /\b(just want to make sure|confirm|did i do this right|check my schedule|wrong electives|graduate on time|supposed to take|what should i take|elective|electives)\b/i.test(fullText);
             if (isReassuranceCheck) {
                 issues.push(
-                    "**Double-Check Your Audit First:** You can verify your courses, electives, and graduation progress instantly using your [Degree Audit & Program Tree](https://carleton.ca)."
+                    "**Double-Check Your Audit First:** You can verify your courses, electives, and graduation progress instantly using your degree audit! Find more information in our short form videos on[SPro](https://carleton.ca)."
                 );
             }
 
@@ -106,7 +106,7 @@ function onMessageSendHandler(event) {
             const isBasicHowTo = /\b(how do i register|how to register|how do i drop|how do i add|time ticket|waitlist)\b/i.test(fullText);
             if (isBasicHowTo && !isOverrideRequest) {
                 issues.push(
-                    "**Registration How-To:** Step-by-step instructions for adding, dropping, waitlists, and time tickets are available in the [Registration Guide](https://carleton.ca)."
+                    "Quick **explanatory videos ** including Step-by-step instructions for adding and dropping, waitlists are available on [SPro](https://carleton.ca)."
                 );
             }
 
