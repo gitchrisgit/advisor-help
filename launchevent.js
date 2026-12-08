@@ -94,6 +94,7 @@ function onMessageSendHandler(event) {
                 // --- Condition 2C: Missing Supporting Attachment (SOFT NUDGE) ---
                 const mentionsProof = /\b(high school|transcript|transfer|took it|completed|equivalent|ap|ib)\b/i.test(fullText);
                 if (mentionsProof && !hasAttachments) {
+                    hasHardBlockIssue = true;
                     issues.push(
                         "**Missing Attachment:** You mentioned prior coursework or a prerequisite, but no file is attached. Please attach your transcript or proof before sending."
                     );
